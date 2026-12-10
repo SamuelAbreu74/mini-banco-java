@@ -76,8 +76,32 @@ public class Main {
 
                 System.out.println("\n Saldo atualizado: R$ " + accountBalance);
             } else if (choice == 3) {
-                // Enviar valor
-                System.out.println("Transferir valor (Saque)");
+                double withDrawal = 0;
+
+
+
+                // Solicita o valor para transferir
+                while (withDrawal > accountBalance || withDrawal <= 0) {
+                    System.out.println("Quanto você quer transferir: ");
+                    withDrawal = input.nextDouble();
+
+                    if(withDrawal > accountBalance) {
+                        System.out.println("Saldo insuficiente para realizar essa operação.");
+                    }
+
+                    if(withDrawal <= 0) {
+                        System.out.println("Não é possível transferir um valor negativo ou zerado.");
+                    }
+
+                }
+
+                // Retira o valor transferido da conta
+                accountBalance -= withDrawal;
+
+                // Retorna o valor do saldo atualizado
+                System.out.println("Saldo atualizado: R$ " + accountBalance);
+
+
             } else {
                 System.out.println("Opção inválida. Tente novamente");
             }
