@@ -7,6 +7,8 @@ public class Main {
         System.out.println(String.format("\n O saldo atual da sua conta é: R$ %.2f \n", balance));
     }
 
+
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -28,7 +30,7 @@ public class Main {
                     
                     Nome: %s
                     Tipo: %s
-                    Saldo inicial: R$ %.2f
+                    Saldo Atual: R$ %.2f
                     **************************
                     
                     """, clientName, accountType, accountBalance));
@@ -54,8 +56,25 @@ public class Main {
                 // Visualização do saldo
                 displayBalance(accountBalance);
             } else if (choice == 2) {
-                // Receber valor
-                System.out.println("Receber valor (Depósito)");
+                double depositValue = 0;
+
+                // Enquanto o valor for 0 ou negativo solicita o valor para depositar
+                while (depositValue <= 0) {
+                    // Recebe valor
+                    System.out.println("Digite quanto você quer depositar: ");
+                    depositValue = input.nextDouble();
+
+                    // Verifica se o valor é negativo
+                    if(depositValue <= 0) {
+                        System.out.println("Não é possível depositar um valor negativo ou zerado na sua conta. Tente novamente.");
+                    }
+
+                }
+
+                // adiciona esse valor a conta
+                accountBalance += depositValue;
+
+                System.out.println("\n Saldo atualizado: R$ " + accountBalance);
             } else if (choice == 3) {
                 // Enviar valor
                 System.out.println("Transferir valor (Saque)");
