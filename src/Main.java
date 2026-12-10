@@ -1,6 +1,12 @@
 import java.util.Scanner;
 
 public class Main {
+
+    // Função que consulta o saldo
+    public static void displayBalance(double balance) {
+        System.out.println(String.format("\n O saldo atual da sua conta é: R$ %.2f \n", balance));
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
 
@@ -27,7 +33,7 @@ public class Main {
                     
                     """, clientName, accountType, accountBalance));
 
-            System.out.println("""
+            System.out.println(""" 
                     Operações
                     
                     1- Consultar saldo
@@ -46,7 +52,7 @@ public class Main {
                 break;
             } else if (choice == 1) {
                 // Visualização do saldo
-                System.out.println("Consultar saldo");
+                displayBalance(accountBalance);
             } else if (choice == 2) {
                 // Receber valor
                 System.out.println("Receber valor (Depósito)");
